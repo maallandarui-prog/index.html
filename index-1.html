@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wesley & Jorriel | June 23, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sage: #b9c8b8;
+    --sage-light: #e7eee6;
+    --sage-dark: #6f8a72;
+    --deep-green: #1f3c2e;
+    --gold: #c9a35a;
+    --cream: #f7f6f1;
+    --text: #41504a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x:hidden;
+  }
+
+  /* ============ FADE-IN ANIMATION ============ */
+  .fade-section{
+    opacity:0;
+    transform: translateY(40px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .fade-section.visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  /* ============ SECTION WRAPPER ============ */
+  section{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding: 80px 24px;
+    text-align:center;
+    background: linear-gradient(180deg, var(--sage-light) 0%, #ffffff 50%, var(--sage-light) 100%);
+  }
+
+  section::before, section::after{
+    content:'';
+    position:absolute;
+    width:160px;
+    height:160px;
+    background-repeat:no-repeat;
+    background-size:contain;
+    opacity:0.85;
+    pointer-events:none;
+  }
+
+  section::before{
+    top:20px; left:10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%236f8a72' stroke-width='2' opacity='0.5'%3E%3Cpath d='M10 10 Q60 30 90 80 Q110 120 150 140'/%3E%3Cpath d='M20 30 Q70 50 100 100'/%3E%3Cellipse cx='40' cy='20' rx='14' ry='6' fill='%23b9c8b8' stroke='none'/%3E%3Cellipse cx='65' cy='40' rx='16' ry='7' fill='%23b9c8b8' stroke='none'/%3E%3Cellipse cx='90' cy='65' rx='14' ry='6' fill='%23b9c8b8' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  section::after{
+    bottom:20px; right:10px;
+    transform: rotate(180deg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%236f8a72' stroke-width='2' opacity='0.5'%3E%3Cpath d='M10 10 Q60 30 90 80 Q110 120 150 140'/%3E%3Cpath d='M20 30 Q70 50 100 100'/%3E%3Cellipse cx='40' cy='20' rx='14' ry='6' fill='%23b9c8b8' stroke='none'/%3E%3Cellipse cx='65' cy='40' rx='16' ry='7' fill='%23b9c8b8' stroke='none'/%3E%3Cellipse cx='90' cy='65' rx='14' ry='6' fill='%23b9c8b8' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ============ HERO ============ */
+  #hero{
+    min-height:100vh;
+    background: linear-gradient(180deg, #eef3ec 0%, #ffffff 45%, #eef3ec 100%);
+  }
+
+  .hero-pretitle{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--sage-dark);
+    margin-bottom: 18px;
+    animation: fadeDown 1.4s ease both;
+  }
+
+  .ring-icon{
+    width:54px;
+    margin: 0 auto 18px;
+    display:block;
+    animation: fadeDown 1.4s ease both;
+    animation-delay:0.15s;
+  }
+
+  .names{
+    font-family:'Alex Brush', cursive;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    color: var(--deep-green);
+    line-height:1.15;
+    animation: fadeUp 1.6s ease both;
+    animation-delay:0.3s;
+  }
+
+  .amp{
+    font-family:'Alex Brush', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--deep-green);
+    display:block;
+    margin: 0.1em 0;
+    animation: fadeUp 1.6s ease both;
+    animation-delay:0.5s;
+  }
+
+  .hero-date{
+    margin-top: 50px;
+    animation: fadeUp 1.6s ease both;
+    animation-delay:0.7s;
+  }
+
+  .hero-date .month{
+    font-family:'Montserrat', sans-serif;
+    letter-spacing:0.3em;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    color:var(--sage-dark);
+  }
+
+  .hero-date .day-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    margin: 10px 0;
+  }
+
+  .hero-date .day{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    color: var(--sage-dark);
+    border-left: 1px solid var(--gold);
+    border-right: 1px solid var(--gold);
+    padding: 0 22px;
+  }
+
+  .hero-date .weekday, .hero-date .time{
+    font-family:'Montserrat', sans-serif;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    font-size:0.95rem;
+    color: var(--text);
+  }
+
+  .hero-date .year{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:1.5rem;
+    margin: 4px 0 14px;
+    color:var(--text);
+  }
+
+  .hero-date .venue{
+    font-family:'Montserrat', sans-serif;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-size:0.85rem;
+    font-weight:500;
+    color: var(--deep-green);
+    line-height:1.8;
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom: 34px;
+    left:50%;
+    transform: translateX(-50%);
+    font-family:'Montserrat', sans-serif;
+    font-size:0.7rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color: var(--sage-dark);
+    opacity:0.7;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bob{
+    0%,100%{ transform: translate(-50%,0); }
+    50%{ transform: translate(-50%, 10px); }
+  }
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-20px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform: translateY(30px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  .eyebrow{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 14px;
+  }
+
+  h2.section-title{
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-weight:600;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    letter-spacing: 0.04em;
+    color: var(--deep-green);
+    margin-bottom: 40px;
+  }
+
+  .divider{
+    width:90px;
+    height:1px;
+    background: var(--gold);
+    margin: 24px auto;
+    position:relative;
+  }
+  .divider::before{
+    content:'❀';
+    font-size:0; /* avoid emoji rendering, replaced by SVG below */
+  }
+
+  .divider-flourish{
+    width:120px;
+    height:24px;
+    margin: 18px auto 36px;
+    display:block;
+  }
+
+  /* ============ COUNTDOWN / DETAILS CARD ============ */
+  .card{
+    background: #ffffff;
+    border: 1px solid var(--sage);
+    border-radius: 4px;
+    padding: 44px 38px;
+    max-width: 560px;
+    width:100%;
+    box-shadow: 0 12px 40px rgba(111,138,114,0.12);
+  }
+
+  .card p{
+    font-size:1.15rem;
+    line-height:1.9;
+    margin-bottom: 16px;
+  }
+
+  .card p:last-child{ margin-bottom:0; }
+
+  .card .quote{
+    font-family:'Alex Brush', cursive;
+    font-size:1.9rem;
+    color: var(--deep-green);
+    margin-bottom: 24px;
+  }
+
+  /* ============ DRESS CODE ============ */
+  .palette{
+    display:flex;
+    justify-content:center;
+    gap: 28px;
+    flex-wrap:wrap;
+    margin: 36px 0 30px;
+  }
+
+  .swatch{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+
+  .swatch .circle{
+    width: 70px;
+    height: 70px;
+    border-radius:50%;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+  .swatch .label{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color: var(--text);
+  }
+
+  .swatch .sub{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color: var(--sage-dark);
+    text-transform:none;
+  }
+
+  /* ============ ENTOURAGE ============ */
+  .entourage-list{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 8px;
+    max-width: 640px;
+    width:100%;
+  }
+
+  .ent-group{
+    width:100%;
+    text-align:center;
+    opacity:0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .ent-group.visible{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  .ent-group h3{
+    font-family:'Playfair Display', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+    letter-spacing:0.06em;
+    color: var(--deep-green);
+    margin-bottom: 6px;
+  }
+
+  .ent-group .ent-sub{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 22px;
+  }
+
+  .ent-divider{
+    width:48px;
+    height:1px;
+    background: var(--gold);
+    margin: 0 auto 22px;
+  }
+
+  .ent-group p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.3rem;
+    font-weight:400;
+    line-height:2.1;
+    color: var(--text);
+    letter-spacing:0.02em;
+  }
+
+  .ent-group .role-tag{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.66rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color: var(--gold);
+    display:block;
+    margin: 18px 0 6px;
+  }
+
+  .ent-group .role-tag:first-of-type{ margin-top:0; }
+
+  .ent-group:not(:last-child)::after{
+    content:'';
+    display:block;
+    width:1px;
+    height:36px;
+    background: var(--sage);
+    margin: 36px auto 0;
+  }
+
+  .entourage-full h3{
+    display:inline-block;
+  }
+
+  /* ============ RSVP ============ */
+  .rsvp-seats{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.4rem;
+    color: var(--deep-green);
+    margin: 18px 0 30px;
+  }
+
+  .rsvp-seats span{
+    font-weight:700;
+    font-size:1.8rem;
+    color: var(--gold);
+  }
+
+  form{
+    display:flex;
+    flex-direction:column;
+    gap: 20px;
+    max-width:480px;
+    width:100%;
+    margin: 0 auto;
+  }
+
+  .field{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    text-align:left;
+  }
+
+  label{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 8px;
+  }
+
+  input[type="text"], select, textarea{
+    width:100%;
+    border: none;
+    border-bottom: 1px solid var(--sage);
+    background: transparent;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.15rem;
+    padding: 8px 4px;
+    color: var(--text);
+    transition: border-color 0.3s ease;
+  }
+
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color: var(--gold);
+  }
+
+  .attend-options{
+    display:flex;
+    gap: 30px;
+    margin-top: 6px;
+  }
+
+  .attend-options label{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    cursor:pointer;
+    font-size:0.85rem;
+    margin-bottom:0;
+  }
+
+  .attend-options input[type="radio"]{
+    width:auto;
+    accent-color: var(--sage-dark);
+  }
+
+  .submit-btn{
+    margin-top: 14px;
+    align-self:center;
+    font-family:'Montserrat', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color: #fff;
+    background: var(--deep-green);
+    border: none;
+    padding: 16px 48px;
+    cursor:pointer;
+    transition: background 0.35s ease, transform 0.25s ease;
+  }
+
+  .submit-btn:hover{
+    background: var(--sage-dark);
+    transform: translateY(-2px);
+  }
+
+  .rsvp-success{
+    display:none;
+    font-family:'Alex Brush', cursive;
+    font-size:1.8rem;
+    color: var(--deep-green);
+    margin-top: 24px;
+  }
+
+  /* ============ FOOTER ============ */
+  #footer-section{
+    min-height: 60vh;
+    background: linear-gradient(180deg, #ffffff 0%, var(--sage-light) 100%);
+  }
+
+  .footer-names{
+    font-family:'Alex Brush', cursive;
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    color: var(--deep-green);
+    margin-bottom: 18px;
+  }
+
+  .footer-note{
+    font-family:'Montserrat', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color: var(--sage-dark);
+    max-width:520px;
+    line-height:2;
+  }
+
+  /* Privacy emphasis */
+  .privacy-card{
+    border-left: 3px solid var(--gold);
+    padding-left: 22px;
+    text-align:left;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-pretitle">You are invited to the wedding of</p>
+  <svg class="ring-icon" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="35" cy="30" r="22" stroke="#c9a35a" stroke-width="2.5"/>
+    <circle cx="65" cy="30" r="22" stroke="#c9a35a" stroke-width="2.5"/>
+    <path d="M50 16 L44 24 L50 32 L56 24 Z" fill="#c9a35a"/>
+    <path d="M35 12 L31 8 M35 12 L39 8" stroke="#c9a35a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M65 12 L61 8 M65 12 L69 8" stroke="#c9a35a" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <h1 class="names">
+    Wesley
+    <span class="amp">&amp;</span>
+    Jorriel
+  </h1>
+
+  <div class="hero-date">
+    <p class="month">June</p>
+    <div class="day-row">
+      <span class="weekday">Tuesday</span>
+      <span class="day">23</span>
+      <span class="time">4:30 PM</span>
+    </div>
+    <p class="year">2026</p>
+    <p class="venue">The Mango Tree Restaurant<br>Mandurriao, Iloilo City</p>
+  </div>
+
+  <p class="scroll-cue">Scroll to begin</p>
+</section>
+
+<!-- OUR STORY / WELCOME -->
+<section id="welcome" class="fade-section">
+  <p class="eyebrow">Together with their families</p>
+  <h2 class="section-title">We're Getting Married</h2>
+  <div class="card">
+    <p class="quote">"Two souls, one journey"</p>
+    <p>
+      With hearts full of gratitude and joy, we joyfully invite you to share in the
+      beginning of our forever. Join us as we exchange vows, celebrate our union,
+      and begin this beautiful new chapter together.
+    </p>
+  </div>
+</section>
+
+<!-- THE DETAILS -->
+<section id="details" class="fade-section">
+  <p class="eyebrow">The Details</p>
+  <h2 class="section-title">Dress Code</h2>
+  <div class="card">
+    <p>We kindly encourage our guests to wear formal attire in the colors below for our special day.</p>
+    <div class="palette">
+      <div class="swatch">
+        <div class="circle" style="background:#6f8a72;"></div>
+        <span class="label">Olive Green</span>
+        <span class="sub">Dress or Gown</span>
+      </div>
+      <div class="swatch">
+        <div class="circle" style="background:#1a1a1a;"></div>
+        <span class="label">Black</span>
+        <span class="sub">Tuxedo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts" class="fade-section">
+  <p class="eyebrow">A Note</p>
+  <h2 class="section-title">On Gifts</h2>
+  <div class="card">
+    <p>
+      Your presence at our wedding is the greatest gift of all. However, should you
+      wish to honor us further, a monetary gift would be deeply appreciated as we
+      begin our new life together.
+    </p>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="fade-section">
+  <p class="eyebrow">Please Note</p>
+  <h2 class="section-title">Our Privacy</h2>
+  <div class="card privacy-card">
+    <p>
+      This is a small and intimate celebration. We kindly ask that you refrain from
+      sharing this invitation, as only those closest to our hearts will be present
+      to witness our vows.
+    </p>
+  </div>
+</section>
+
+<!-- ENTOURAGE -->
+<section id="entourage" class="fade-section">
+  <p class="eyebrow">With Gratitude</p>
+  <h2 class="section-title">Wedding Entourage</h2>
+
+  <div class="entourage-list">
+
+    <div class="ent-group">
+      <h3>Parents of the Groom</h3>
+      <p class="ent-sub">Wesley</p>
+      <div class="ent-divider"></div>
+      <p>Mr. John W.H. Maidlow<br>Mrs. Fabiola Maidlow</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Parents of the Bride</h3>
+      <p class="ent-sub">Jorriel</p>
+      <div class="ent-divider"></div>
+      <p>Mr. Joselito Landar<br>Mrs. Igleceria Landar</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Principal Sponsors</h3>
+      <div class="ent-divider"></div>
+      <p>
+        Mr. Walter Garbino<br>
+        Mrs. Sheryl Garbino<br>
+        Mr. Ronilo Landar<br>
+        Mrs. Rechel Carbonera
+      </p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Secondary Sponsors</h3>
+      <div class="ent-divider"></div>
+      <p>
+        <span class="role-tag">Light Our Path — Candle</span>
+        Ms. Lory Ann Gemillan<br>
+        Mr. Michellin Custodio
+        <span class="role-tag">Clothe As One — Veil</span>
+        Mrs. Rechel Carbonera<br>
+        Mr. Ronilo Landar
+        <span class="role-tag">To Bind Us Together — Cord</span>
+        Mrs. Delia Lanaja<br>
+        Mr. Noli Lanaja
+      </p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Maid of Honor</h3>
+      <div class="ent-divider"></div>
+      <p>Ms. Trixie Mae Maderal</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Best Man</h3>
+      <div class="ent-divider"></div>
+      <p>Mr. Nekolai John Esmilla</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Bridesmaids</h3>
+      <div class="ent-divider"></div>
+      <p>
+        Ms. Rosette Sealmoy<br>
+        Ms. Aziel Rose Palma<br>
+        Ms. Michelle Gilan<br>
+        Ms. Rhea Celino
+      </p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Bible Bearer</h3>
+      <div class="ent-divider"></div>
+      <p>Mrs. Remedios Landar</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Coin Bearer</h3>
+      <div class="ent-divider"></div>
+      <p>Ms. Hermielyn Landar</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Ring Bearer</h3>
+      <div class="ent-divider"></div>
+      <p>Mark Joseph Landar</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Flower Girl</h3>
+      <div class="ent-divider"></div>
+      <p>Janzen Marie Landar</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Officiating Minister</h3>
+      <div class="ent-divider"></div>
+      <p>Rev. Elmo Q. Bais</p>
+    </div>
+
+    <div class="ent-group">
+      <h3>Special Guests</h3>
+      <div class="ent-divider"></div>
+      <p>
+        Mrs. Jenerose Bartados<br>
+        Mr. Ron Jaculina<br>
+        Mrs. Jeckme Maritana<br>
+        Ms. Mae Alumbro
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- RSVP -->
+<section id="rsvp" class="fade-section">
+  <p class="eyebrow">Kindly Respond</p>
+  <h2 class="section-title">RSVP</h2>
+
+  <div class="card">
+    <p class="rsvp-seats">We have reserved <span>1</span> seat in your honor.</p>
+    <p style="margin-bottom:28px;">Please share your reply at least two weeks before the wedding.</p>
+
+    <!-- Hidden static form so Netlify can detect fields at build time -->
+    <form name="rsvp" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="guestName">
+      <input type="radio" name="attending" value="joyfully accepts">
+      <input type="radio" name="attending" value="regretfully declines">
+      <textarea name="message"></textarea>
+    </form>
+
+    <form id="rsvpForm" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="rsvp">
+      <p class="hidden-field" style="display:none;">
+        <label>Don't fill this out: <input name="bot-field"></label>
+      </p>
+
+      <div class="field">
+        <label for="guestName">Full Name</label>
+        <input type="text" id="guestName" name="guestName" required>
+      </div>
+
+      <div class="field">
+        <label>Will you be attending?</label>
+        <div class="attend-options">
+          <label><input type="radio" name="attending" value="joyfully accepts" required> Joyfully Accepts</label>
+          <label><input type="radio" name="attending" value="regretfully declines" required> Regretfully Declines</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Message for the Couple (optional)</label>
+        <textarea id="message" name="message" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Response</button>
+    </form>
+
+    <p class="rsvp-success" id="rsvpSuccess">With love, your reply has been received.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section id="footer-section" class="fade-section">
+  <p class="footer-names">Wesley &amp; Jorriel</p>
+  <p class="footer-note">
+    June 23, 2026 — The Mango Tree Restaurant<br>
+    Mandurriao, Iloilo City<br><br>
+    We can't wait to celebrate with you
+  </p>
+</section>
+
+<script>
+  // Scroll fade-in
+  const fadeEls = document.querySelectorAll('.fade-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Entourage sequential reveal
+  const entGroups = document.querySelectorAll('.ent-group');
+  const entourageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.25 });
+  entGroups.forEach(el => entourageObserver.observe(el));
+
+  // RSVP form — submits to Netlify Forms
+  const form = document.getElementById('rsvpForm');
+  const success = document.getElementById('rsvpSuccess');
+  const submitBtn = form.querySelector('.submit-btn');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    const formData = new FormData(form);
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    })
+    .then(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    })
+    .catch(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Response';
+      alert('Something went wrong. Please try again.');
+    });
+  });
+
+</script>
+
+</body>
+</html>
